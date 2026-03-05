@@ -1,0 +1,327 @@
+{
+  "name": "Hakka phonetic page (python)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2832,
+        224
+      ],
+      "id": "f952fb89-02a9-405b-a2aa-bcc538cb4545",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "content": "## Get words from Google Drive",
+        "height": 260,
+        "width": 520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2624,
+        144
+      ],
+      "id": "ee8e3876-3485-4743-ab44-520c06f30e9b",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Get data from \"moedict\" website",
+        "height": 260,
+        "width": 520,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2624,
+        432
+      ],
+      "id": "a873a7b6-fa82-478e-928e-ff24b565ac1f",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Generate html file",
+        "height": 260,
+        "width": 520,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2624,
+        736
+      ],
+      "id": "0c499013-8a5c-45e9-be4a-e32beabca327",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "https://drive.google.com/file/d/16cl_Evvow8dA4ozevMMvfErIWxMl-le0/view?usp=drive_link",
+          "mode": "url"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2576,
+        224
+      ],
+      "id": "d578583b-8586-4828-ab82-e285bf72b514",
+      "name": "Download file",
+      "alwaysOutputData": false,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "Oj0IwGpaMW40xavk",
+          "name": "Google Drive (OAuth2)"
+        }
+      },
+      "notes": "還吂上車个旅客.txt\nhttps://drive.google.com/file/d/16cl_Evvow8dA4ozevMMvfErIWxMl-le0/view?usp=drive_link\n\n頭前.txt\nhttps://drive.google.com/file/d/1GGMJia6F3WSKvCUFq6Q9rDp7rAuz1GPy/view?usp=drive_link\n\n細妹按靚.txt\nhttps://drive.google.com/file/d/1o6OjVGNoS_v6gmfrsOx7h7Qphni2amTr/view?usp=drive_link"
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "options": {
+          "keepSource": "both"
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        -2416,
+        224
+      ],
+      "id": "738b810a-6302-4688-bbb3-9bf069a38dc8",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "url": "=https://www.moedict.tw/:{{$json.word}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2496,
+        512
+      ],
+      "id": "33573f5d-d54a-499f-aec6-dfe291e583ae",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "deb8ec6c-6fd5-4963-81fa-a69ddbace087",
+              "name": "filename",
+              "value": "={{ $('Extract from File').first().binary.data.fileName.split('.').slice(0, 1).join('.') }}",
+              "type": "string"
+            },
+            {
+              "id": "3d76c273-b4f3-4405-b473-67678db3a390",
+              "name": "html",
+              "value": "={{ $('Code3-Generate Hakka HTML Table').first().json.html }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2400,
+        816
+      ],
+      "id": "36ccb046-f8c6-4675-ae39-7c9767b95c27",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "createFromText",
+        "content": "={{ $json.html }}",
+        "name": "=客語發音_{{ $json.filename }}.html",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1JbMXTaHZniZqjCro8nNjj7hk0mNp89KI",
+          "mode": "list",
+          "cachedResultName": "n8n_客語發音",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1JbMXTaHZniZqjCro8nNjj7hk0mNp89KI"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2240,
+        816
+      ],
+      "id": "8a36c1f1-6fde-4fa4-ab55-db63d5874f22",
+      "name": "Create file from text",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "Oj0IwGpaMW40xavk",
+          "name": "Google Drive (OAuth2)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# 字符替換函數\ndef replace_special_characters(text):\n    \"\"\"\n    對特定的客家語字符進行替換。\n    \"\"\"\n    if not text:\n        return text\n    \n    # Python 字典用於替換\n    replacements = {\n        '𠊎': '亻厓',\n        '𫣆': '亻恩',\n        '𥍉': '目聶'\n    }\n    \n    # 進行替換\n    for old, new in replacements.items():\n        text = text.replace(old, new)\n        \n    return text\n\n# --- HTML 模板定義 ---\n\n# HTML 文件的開頭部分\nHTML_START = \"\"\"<!DOCTYPE html>\n<html lang=\"zh-Hant\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>萌典客語詞彙</title>\n    <link href=\"https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap\" rel=\"stylesheet\">\n    <style>\n        body {\n            font-family: 'Noto Sans TC', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            margin: 0;\n            padding: 5vh 15vw;\n            background-color: #dddde5;\n            color: #4a4a4a;\n            min-height: 100vh;\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            box-sizing: border-box;\n        }\n        h1 {\n            font-family: 'Playfair Display', serif;\n            color: #238;\n            text-align: center;\n            margin-bottom: 3.5vh;\n            font-size: 3em;\n            font-weight: 700;\n            letter-spacing: 1px;\n            border-bottom: 2px solid rgba(34, 51, 136, 0.3);\n            padding-bottom: 1.5vh;\n            line-height: 1.2;\n        }\n        table {\n            width: 100%;\n            border-collapse: separate;\n            border-spacing: 0 10px;\n            margin-top: 3.5vh;\n            box-shadow: 0 4px 15px rgba(0,0,0,0.08);\n            background-color: rgba(255, 255, 255, 0.95);\n            border-radius: 12px;\n            overflow: hidden;\n        }\n        th, td {\n            border: none;\n            padding: 2vh 2vw;\n            text-align: left;\n            vertical-align: middle;\n        }\n        th {\n            background-color: #dac1c1;\n            color: #4a4a4a;\n            font-weight: 600;\n            text-transform: uppercase;\n            letter-spacing: 0.5px;\n            padding: 2.5vh 2vw;\n        }\n        tr {\n            transition: background-color 0.3s ease;\n        }\n        tr:nth-child(odd) {\n            background-color: #fdfcff;\n        }\n        tr:nth-child(even) {\n            background-color: #dddde5;\n        }\n        tr:hover {\n            background-color: #dac1c1;\n            cursor: pointer;\n        }\n        .audio-player {\n            display: flex;\n            align-items: center;\n            gap: 15px;\n        }\n        .audio-player audio {\n            flex-grow: 1;\n            min-width: 150px;\n            background-color: #dddde5;\n            border-radius: 20px;\n            height: 35px;\n            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);\n            padding: 5px 10px;\n        }\n        .audio-player a {\n            text-decoration: none;\n            color: #238;\n            font-weight: 600;\n            transition: color 0.3s ease;\n            white-space: nowrap;\n        }\n        .audio-player a:hover {\n            color: #dac1c1;\n            text-decoration: underline;\n        }\n        .romanization {\n            font-style: italic;\n            color: #238;\n        }\n        .romanization sup {\n            font-size: 0.65em;\n            vertical-align: super;\n            color: #238;\n        }\n        td a.word-link {\n            text-decoration: none;\n            color: #238;\n            font-weight: 700;\n            transition: color 0.3s ease;\n        }\n        td a.word-link:hover {\n            color: #dac1c1;\n            text-decoration: underline;\n        }\n        @media (max-width: 768px) {\n            body {\n                padding: 3vh 5vw;\n            }\n            h1 {\n                font-size: 2.2em;\n                margin-bottom: 2.5vh;\n                padding-bottom: 1vh;\n            }\n            table {\n                border-radius: 8px;\n                margin-top: 2.5vh;\n            }\n            th, td {\n                padding: 1.5vh 3vw;\n                font-size: 0.9em;\n            }\n            .audio-player audio {\n                min-width: unset;\n                width: 100%;\n            }\n            .audio-player {\n                flex-direction: column;\n                align-items: flex-start;\n                gap: 5px;\n            }\n        }\n    </style>\n</head>\n<body>\n    <h1>萌典客語詞彙列表</h1>\n    <table>\n        <thead>\n            <tr>\n                <th>詞語 (Word)</th>\n                <th>羅馬拼音 (Romanization)</th>\n                <th>音檔 (Audio)</th>\n            </tr>\n        </thead>\n        <tbody>\n\"\"\"\n\n# HTML 文件的結尾部分\nHTML_END = \"\"\"\n        </tbody>\n    </table>\n</body>\n</html>\n\"\"\"\n\n# --- n8n Python Code 節點的處理邏輯 ---\n\n# items 變數是 n8n Python Code 節點預設的輸入項目列表\n# 我們將使用列表推導式來生成所有表格行\ntable_rows = []\n\n# 遍歷所有輸入的 JSON 項目\nfor item in items:\n    data = item.json # 獲取實際的 JSON 資料 (相當於 item.json)\n  \n    # 獲取並替換特殊字符\n    word = replace_special_characters(data.get('word', ''))\n    romanization = replace_special_characters(data.get('romanization', ''))\n    \n    # 獲取其他數據\n    audio_url = data.get('audio_url', '')\n    audio_filename = data.get('audio_filename', '音檔')\n    url = data.get('url', '#') # 獲取 URL，如果沒有則使用 # 作為預設連結\n\n    # 構造詞語連結部分\n    if url != '#':\n        word_html = f'<a href=\"{url}\" target=\"_blank\" class=\"word-link\">{word}</a>'\n    else:\n        word_html = word\n\n    # 構造音檔播放器部分\n    if audio_url:\n        audio_tag = f'<audio controls src=\"{audio_url}\">您的瀏覽器不支援音檔播放。</audio>'\n        download_link = f'<a href=\"{audio_url}\" download=\"{audio_filename}\" title=\"下載音檔\">下載</a>'\n        audio_player_html = f'<div class=\"audio-player\">{audio_tag}{download_link}</div>'\n    else:\n        audio_player_html = '無音檔'\n\n    # 構造完整的表格行 (tr)\n    row_html = f\"\"\"\n            <tr>\n                <td>\n                    {word_html}\n                </td>\n                <td class=\"romanization\">{romanization}</td>\n                <td>\n                    {audio_player_html}\n                </td>\n            </tr>\n    \"\"\"\n    table_rows.append(row_html)\n\n# 將所有部分組合起來\nhtml_content = HTML_START + \"\".join(table_rows) + HTML_END\n\n\n\n# 將生成的 HTML 作為單一輸出項目返回\n# 注意：在 n8n Python Code 節點中，你必須返回一個包含字典的列表。\nreturn [{\n    'json': {\n        'html': html_content\n    }\n    # 如果需要二進制輸出，可以添加 'binary' 字段：\n    # 'binary': {\n    #     'data': html_content.encode('utf-8'),\n    #     'mimeType': 'text/html',\n    #     'fileName': 'moedict_glossary_elegant_pink_blue.html'\n    # }\n}]\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2560,
+        816
+      ],
+      "id": "ff35c931-4651-4383-be29-869b4af29ba1",
+      "name": "Code3-Generate Hakka HTML Table"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import re\n\n# 假設輸入的內容如下（請根據您的實際數據源進行調整）\n# 例如: content = items[0].json['data']\ncontent = _input.first().json.data\n\n# -----------------------------------------------------------\n\n# 1. 分割字符串並過濾空行\nwords = [word.strip() for word in content.split('\\n') if word.strip()]\n# print(words)\n\n# 2. 處理每個詞語並創建新的項目列表\nnew_items = []\n# 正則表達式: 匹配所有內容（非貪婪）+ 接著匹配可選的數字（貪婪）到行尾\npattern = re.compile(r'^(.*?)(\\d*)$') # 使用 d* 讓數字部分為可選\n\nfor word in words:\n    # 進行正則表達式匹配\n    match = pattern.match(word)\n\n    # 詞組部分: match.group(1)\n    word_text = match.group(1) if match else word\n\n    # 數字部分: match.group(2)\n    # 檢查是否有數字，並轉換為整數，否則預設為 1\n    order_str = match.group(2) if match else None\n    \n    if order_str:\n        order = int(order_str)\n    else:\n        order = 1 # 沒有數字時預設為 1\n\n    # 創建新的 n8n 項目結構\n    new_items.append({\n        \"json\": {\n            \"word\": word_text,\n            \"order\": order\n        }\n    })\n\n# 在 n8n 的 Python Code 節點中，你需要返回這個列表\nreturn new_items\n# -----------------------------------------------------------\n# 為了演示，我們打印結果\n# print(new_items)"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2256,
+        224
+      ],
+      "id": "d9ba2aed-5288-4ba5-91f8-9d84e64945fc",
+      "name": "Code1-Parse String to Key-Value"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import re\nfrom typing import List, Dict, Any\n\n# 函數：使用正則表達式從 HTML 中提取萌典資訊\ndef extract_moedict_info(html_string: str, order: int = 1) -> Dict[str, Any]:\n    result = {}\n    \n    # 1. 提取 'word'\n    word_match = re.search(r'<h1 class=\"title\" data-title=\"([^\"]+)\"', html_string)\n    if word_match:\n        result['word'] = word_match.group(1)\n\n    # 2. 提取 'url'\n    url_match = re.search(r'<meta property=\"og:url\" content=\"([^\"]+)\"', html_string)\n    if url_match:\n        result['url'] = url_match.group(1)\n    \n    # 3, 4, 5. 提取 audio_url, audio_filename, 和 romanization (四縣腔)\n    audio_block_regex = re.compile(\n        r'<span class=\"audioBlock\"[^>]*?>\\s*<div class=\"icon-play playAudio part-of-speech\"[^>]*?>\\s*<meta itemprop=\"name\" content=\"[^\"]*\"[^>]*?>\\s*<meta itemprop=\"contentURL\" content=\"([^\"]+)\"[^>]*?>\\s*<span[^>]*?>四<\\/span>\\s*<\\/div>\\s*<\\/span>\\s*<span[^>]*?>(.*?)<\\/span>',\n        re.DOTALL\n    )\n    \n    four_county_audios = []\n    \n    for match in audio_block_regex.finditer(html_string):\n        four_county_audios.append({\n            'audioUrl': match.group(1),\n            # 'dialectLabel': '四',\n            'romanization': match.group(2).strip()\n        })\n    # print('four_county_audios: ', four_county_audios)\n  \n    if len(four_county_audios) >= order and order > 0:\n        selected_audio = four_county_audios[order - 1]\n        \n        result['audio_url'] = selected_audio['audioUrl']\n        result['romanization'] = selected_audio['romanization']\n        # result['dialect_label'] = selected_audio['dialectLabel']\n        \n        # filename_match = re.search(r'/([^/?#]+)$', selected_audio['audioUrl'])\n        # if filename_match:\n        #     result['audio_filename'] = filename_match.group(1)\n            \n    return result\n\n# --- n8n 執行環境的邏輯開始 ---\n\nall_items = _('Code1-Parse String to Key-Value').all()\noutput_data = []\n\n# **最保守的輸入變數：items**\n# 假設 items 變數包含上一個節點的資料列表\nfor index, item in enumerate(items):\n    # 安全地獲取 data 和 order 值\n    html_content = item.get('json', {}).get('data')\n    # 由於前面已經執行合併，我們可以直接從當前 item 獲取 order\n    order_value = all_items[index]['json']['order']\n  \n    if html_content:\n        extracted_data = extract_moedict_info(html_content, order_value)\n        \n        # 將提取的資料添加到結果列表\n        output_data.append({'json': extracted_data})\n\n# 返回結果列表\nreturn output_data"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2304,
+        512
+      ],
+      "id": "b1566cd8-e5bb-453f-a196-49b6f055895a",
+      "name": "Code2-HTML Segmented Data to JSON"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Code1-Parse String to Key-Value",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code2-HTML Segmented Data to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Create file from text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code3-Generate Hakka HTML Table": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1-Parse String to Key-Value": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2-HTML Segmented Data to JSON": {
+      "main": [
+        [
+          {
+            "node": "Code3-Generate Hakka HTML Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e32a8d37-c0e5-429c-ab72-26f5b0195e0c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9470be725282ae2c969496f9a6b4dcedf555db0837d9d2adad3837b21886cde1"
+  },
+  "id": "vudbaBaw5Bdh9eCF",
+  "tags": []
+}
